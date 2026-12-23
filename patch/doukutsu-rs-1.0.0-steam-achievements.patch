@@ -1,0 +1,47 @@
+diff --git a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -27,4 +27,5 @@
+ mod mod_requirements;
+ mod scene;
+ mod sound;
++mod steam_achievements;
+ mod util;
+diff --git a/src/game/mod.rs b/src/game/mod.rs
+--- a/src/game/mod.rs
++++ b/src/game/mod.rs
+@@ -357,6 +357,7 @@
+ pub fn init(mut options: LaunchOptions) -> GameResult {
+     let _ = init_logger(&options);
+     std::panic::set_hook(Box::new(panic_hook));
++    crate::steam_achievements::init();
+ 
+     let mut context = Box::pin(Context::new());
+ 
+diff --git a/src/game/scripting/tsc/text_script.rs b/src/game/scripting/tsc/text_script.rs
+--- a/src/game/scripting/tsc/text_script.rs
++++ b/src/game/scripting/tsc/text_script.rs
+@@ -1979,10 +1979,9 @@
+                 exec_state = TextScriptExecutionState::Running(event, cursor.position() as u32);
+             }
+             TSCOpCode::ACH => {
+-                // todo: any idea for any practical purpose of that opcode?
+                 let idx = read_cur_varint(&mut cursor)?;
+ 
+-                log::info!("achievement get: {}", idx);
++                crate::steam_achievements::unlock_by_ach_index(idx as u32);
+ 
+                 exec_state = TextScriptExecutionState::Running(event, cursor.position() as u32);
+             }
+diff --git a/src/scene/game_scene.rs b/src/scene/game_scene.rs
+--- a/src/scene/game_scene.rs
++++ b/src/scene/game_scene.rs
+@@ -1769,6 +1769,8 @@
+     }
+ 
+     fn tick(&mut self, state: &mut SharedGameState, ctx: &mut Context) -> GameResult {
++        crate::steam_achievements::poll(state, &self.player1, &self.inventory_player1);
++
+         if !self.pause_menu.is_paused() {
+             if let ReplayState::Playback(_) = state.replay_state {
+                 self.replay.tick(state, (ctx, &mut self.player1))?;
