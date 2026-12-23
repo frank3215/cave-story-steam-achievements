@@ -46,7 +46,6 @@ Then launch Cave Story+ from Steam (not from Finder). `Shift+Tab` opens the Stea
 - Steam updates or "Verify integrity of game files" will restore the original 32-bit launcher; rerun `install.sh` afterwards.
 - Do not switch off the `legacy` beta branch: the 2026 data layout is not supported by doukutsu-rs.
 - The bridge unlocks achievements by their real Steam API names through `SteamAPI_InitSafe` / `SetAchievement` / `StoreStats`; `libsteam_api.dylib` is taken from the local Steam client at install time.
-- Date-specific achievements follow the original game: April 29 and December 23-30.
 
 ## License
 

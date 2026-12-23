@@ -219,7 +219,7 @@ pub fn poll(state: &SharedGameState, player: &Player, inventory: &Inventory) {
     if player.equip.has_turbocharge() { unlock("turbocharge"); }
     if player.equip.has_whimsical_star() { unlock("whimsical"); }
 
-    // Date-specific achievements in the original CS+ (April 29 / Dec 23-30)
+    // Date-specific achievements in the original CS+
     let now = chrono::Local::now();
     if now.month() == 4 && now.day() == 29 { unlock("birthday"); }
     if now.month() == 12 && (23..=30).contains(&now.day()) { unlock("festivus"); }
